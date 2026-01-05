@@ -1,0 +1,413 @@
+<?php
+// dashboard.php - Versión corregida
+
+session_start();
+
+// Verificar autenticación
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../../login.php');
+    exit();
+}
+
+// Incluir conexión a BD y componentes
+require_once '../../config/database.php';
+require_once '../../components/aside.php';
+require_once '../../components/navbar.php';
+
+
+
+// Obtener datos del usuario (CORREGIDO)
+$stmt = $pdo->prepare("SELECT nombres, apellidoPaterno, apellidoMaterno, correo FROM usuarios WHERE id = :uid");
+$stmt->execute(['uid' => $_SESSION['user_id']]);
+$usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$usuario) {
+    session_destroy();
+    header('Location: ../../login.php?error=usuario_no_encontrado');
+    exit();
+}
+
+// Construir el nombre completo correctamente
+$userName = trim($usuario['nombres'] . ' ' . $usuario['apellidoPaterno'] . ' ' . $usuario['apellidoMaterno']);
+$userEmail = $usuario['correo'] ?? '';
+
+
+// Sección activa (para el sidebar)
+$activeSection = 'inicio';
+
+// Iniciales para avatar
+function getInitials($name) {
+    if (empty($name)) return 'US';
+    $names = explode(' ', $name);
+    $initials = '';
+    foreach ($names as $n) {
+        if (!empty($n)) {
+            $initials .= strtoupper(substr($n, 0, 1));
+            if (strlen($initials) >= 2) break;
+        }
+    }
+    return $initials ?: 'US';
+}
+
+$userInitials = getInitials($userName);
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard | ESAM Talentum - <?= htmlspecialchars($userName) ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+    <script src="../../assets/js/dashboard.js" defer></script>
+</head>
+
+<body>
+    <!-- PANTALLA DE CARGA -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-card glass">
+            <div class="loader-header">
+                <div class="logo-pill">
+                    <img src="../../assets/images/esam-talentum-wBackground.png" alt="ESAM Talentum" />
+                </div>
+                <div class="loader-title">
+                    <span>ESAM Talentum</span>
+                    <span class="loader-sub">Bienvenido, <?= htmlspecialchars($userName) ?>…</span>
+                </div>
+            </div>
+            <div class="loader-body">
+                <div class="loader-label">
+                    <span class="dot"></span>
+                    <span>Cargando recursos críticos</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="loader-meta">
+                    <span id="loader-task-label">Inicializando…</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+
+                <div class="loader-steps">
+                    <div class="loader-step" data-step="0">
+                        <span class="label">
+                            <span class="bullet"></span>
+                            <span>Imágenes del hero y branding</span>
+                        </span>
+                        <span>CDN</span>
+                    </div>
+                    <div class="loader-step" data-step="1">
+                        <span class="label">
+                            <span class="bullet"></span>
+                            <span>Postulaciones y registros de BD</span>
+                        </span>
+                        <span>DB</span>
+                    </div>
+                    <div class="loader-step" data-step="2">
+                        <span class="label">
+                            <span class="bullet"></span>
+                            <span>Oportunidades recomendadas</span>
+                        </span>
+                        <span>API</span>
+                    </div>
+                    <div class="loader-step" data-step="3">
+                        <span class="label">
+                            <span class="bullet"></span>
+                            <span>Sincronizando caché de empresas</span>
+                        </span>
+                        <span>Cache</span>
+                    </div>
+                </div>
+
+                <div class="loader-footer">
+                    <span>Optimizando experiencia para tu perfil</span>
+                    <span class="loader-chip">
+                        <span class="loader-chip-dot"></span>
+                        <span>Real-time matching activo</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="app" class="app-shell hidden">
+     <?php renderSidebar($activeSection, $userName); ?>
+        <main class="main glass-base">
+            <!-- HEADER -->
+         <?php renderHeader($userName, $userEmail, $userInitials); ?>
+
+
+            <!-- KPIs (DATOS ESTÁTICOS POR AHORA) -->
+            <section class="panel glass">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Resumen general</div>
+                        <div class="panel-subtitle">Actividad de los últimos 7 días</div>
+                    </div>
+                    <div>
+                        <span class="chip">
+                            <span class="chip-dot"></span>
+                            Algoritmo de matching activo
+                        </span>
+                    </div>
+                </div>
+                <div class="kpis">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Postulaciones activas</div>
+                        <div class="kpi-value">4</div>
+                        <div class="kpi-meta">
+                            <span>2 en proceso de entrevista</span>
+                            <span class="kpi-trend">▲ +25%</span>
+                        </div>
+                        <div class="kpi-icon">📄</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Entrevistas próximas</div>
+                        <div class="kpi-value">2</div>
+                        <div class="kpi-meta">
+                            <span>Esta semana</span>
+                            <span class="kpi-trend">▲ +1</span>
+                        </div>
+                        <div class="kpi-icon">📅</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Empresas interesadas</div>
+                        <div class="kpi-value">3</div>
+                        <div class="kpi-meta">
+                            <span>Viendo tu perfil</span>
+                            <span class="kpi-trend">▲ +12%</span>
+                        </div>
+                        <div class="kpi-icon">🏢</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Mensajes sin leer</div>
+                        <div class="kpi-value">3</div>
+                        <div class="kpi-meta">
+                            <span>Responde hoy</span>
+                            <span class="kpi-trend down">▼ -1d</span>
+                        </div>
+                        <div class="kpi-icon">💬</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OPORTUNIDADES RECOMENDADAS -->
+            <section class="panel glass">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Oportunidades recomendadas</div>
+                        <div class="panel-subtitle">
+                            Basadas en tu perfil de posgrado y tu historial de aplicaciones.
+                        </div>
+                    </div>
+                    <div class="panel-tags">
+                        <span class="tag">Filtrado: Ingeniería de Software</span>
+                        <span class="tag">Remoto / Híbrido</span>
+                    </div>
+                </div>
+
+                <div class="jobs-list" id="jobs-list">
+                    <article class="job-card">
+                        <div class="job-main">
+                            <div class="job-title">Desarrollador Frontend Senior</div>
+                            <div class="job-company">TechNova Solutions · Tiempo completo</div>
+                            <div class="job-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">Bolivia / Remoto</span>
+                            </div>
+                        </div>
+                        <div class="job-meta">
+                            <div class="job-salary">Bs. 18,000 – 22,000</div>
+                            <div class="job-location">Aplica hasta: 30 Nov</div>
+                        </div>
+                        <div class="job-cta">
+                            <span class="pill-status">Match 92%</span>
+                            <button class="btn-primary">
+                                Postular ahora
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="job-card">
+                        <div class="job-main">
+                            <div class="job-title">Product Designer</div>
+                            <div class="job-company">ESAM Innovation Lab · Medio tiempo</div>
+                            <div class="job-tags">
+                                <span class="tag">Figma</span>
+                                <span class="tag">Design Systems</span>
+                                <span class="tag">Presencial</span>
+                            </div>
+                        </div>
+                        <div class="job-meta">
+                            <div class="job-salary">Bs. 10,000 – 13,000</div>
+                            <div class="job-location">Aplica hasta: 5 Dic</div>
+                        </div>
+                        <div class="job-cta">
+                            <span class="pill-status">Match 84%</span>
+                            <button class="btn-primary">
+                                Ver detalles
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="job-card">
+                        <div class="job-main">
+                            <div class="job-title">Full Stack Engineer</div>
+                            <div class="job-company">Global Talent Hub · Tiempo completo</div>
+                            <div class="job-tags">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">PostgreSQL</span>
+                                <span class="tag">Remoto</span>
+                            </div>
+                        </div>
+                        <div class="job-meta">
+                            <div class="job-salary">Bs. 20,000 – 26,000</div>
+                            <div class="job-location">Aplica hasta: 18 Dic</div>
+                        </div>
+                        <div class="job-cta">
+                            <span class="pill-status">Match 79%</span>
+                            <button class="btn-primary">
+                                Guardar
+                                <span>★</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- AGENDA Y PERFIL -->
+            <section class="panel glass">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">Agenda y perfil</div>
+                        <div class="panel-subtitle">
+                            Lo más relevante para hoy y el estado actual de tu perfil.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-right-content">
+                    <div>
+                        <div class="panel-title panel-title-small">Próximas actividades</div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <div class="timeline-marker-dot"></div>
+                                    <div class="timeline-marker-line"></div>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Entrevista técnica – TechNova Solutions</div>
+                                    <div class="timeline-meta">
+                                        <span>Mañana · 10:30</span>
+                                        <span>Google Meet</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <div class="timeline-marker-dot"></div>
+                                    <div class="timeline-marker-line"></div>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">
+                                        Revisión de portafolio – ESAM Innovation Lab
+                                    </div>
+                                    <div class="timeline-meta">
+                                        <span>Jue · 16:00</span>
+                                        <span>Presencial</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <div class="timeline-marker-dot"></div>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Actualiza tu resumen profesional</div>
+                                    <div class="timeline-meta">
+                                        <span>Recomendado</span>
+                                        <span>+12% visibilidad</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="panel-title panel-title-small">Resumen de perfil</div>
+                        <div class="profile-summary">
+                            <div class="profile-row">
+                                <span>Compleción del perfil</span>
+                                <span>86%</span>
+                            </div>
+                            <div class="progress-inline-track">
+                                <div class="progress-inline-bar" id="profile-progress"></div>
+                            </div>
+                            <div class="profile-row">
+                                <span>Match promedio con vacantes</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-inline-track">
+                                <div class="progress-inline-bar" id="match-progress"></div>
+                            </div>
+                            <div>
+                                <div class="skills-label">
+                                    Habilidades destacadas
+                                </div>
+                                <div class="skills-tags">
+                                    <span class="tag">Frontend Avanzado</span>
+                                    <span class="tag">UI/UX para SaaS</span>
+                                    <span class="tag">React / R3F</span>
+                                    <span class="tag">Design Systems</span>
+                                    <span class="tag">Arquitectura SPA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="panel-title panel-title-small">Últimas postulaciones</div>
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Puesto</th>
+                                        <th>Empresa</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Frontend Engineer</td>
+                                        <td>Andes Cloud</td>
+                                        <td><span class="status-pill interview">Entrevista</span></td>
+                                        <td>18 Nov</td>
+                                    </tr>
+                                    <tr>
+                                        <td>UI Engineer</td>
+                                        <td>UXMotion Studio</td>
+                                        <td><span class="status-pill pending">En revisión</span></td>
+                                        <td>15 Nov</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Full Stack Dev</td>
+                                        <td>Latam Digital</td>
+                                        <td><span class="status-pill accepted">Oferta</span></td>
+                                        <td>10 Nov</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

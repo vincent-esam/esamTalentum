@@ -1,0 +1,461 @@
+@media (max-width: 767px) {
+  .text-center-xs {
+    text-align: center;
+  }
+}
+@media (min-width: 768px) and (max-width: 1019px) {
+  .text-center-sm {
+    text-align: center;
+  }
+}
+@media (min-width: 1020px) and (max-width: 1199px) {
+  .text-center-md {
+    text-align: center;
+  }
+}
+@media (min-width: 1200px) {
+  .text-center-lg {
+    text-align: center;
+  }
+}
+body {
+  background-color: #fff;
+}
+.label_positive {
+  color: #008000;
+}
+.label_negative {
+  color: Red;
+}
+.table.table-default > tbody > tr:nth-of-type(odd),
+.table.table-default.table-striped > tbody > tr:nth-of-type(odd),
+.table > tbody > tr:nth-of-type(odd) {
+  background-color: #fafafa;
+}
+ul {
+  margin-top: auto;
+}
+table.table > tbody > tr > td {
+  font-size: 11px;
+}
+.table.table-default > thead > tr > th {
+  border-color: #000;
+}
+.table.table-default > thead {
+  background-color: #000;
+}
+.btn {
+  margin: 5px;
+}
+.btn-delete {
+  cursor: pointer;
+}
+.btn-delete:hover {
+  font-size: 12px;
+}
+.fonds-de-la-semaine {
+  width: 100%;
+}
+.front {
+  font-size: 11px;
+}
+.front a {
+  color: #000;
+  text-decoration: none;
+}
+.front .pagination > .active > a {
+  background-color: #f4d8ae;
+  border-color: #f4d8ae;
+}
+.front #fonds-jour-legend-chart {
+  margin-bottom: 10px;
+}
+.front .btn-main {
+  color: #f9f9f9;
+  background-color: #000;
+  border-color: #000;
+}
+.front .indic-srri-selected {
+  color: white;
+  background: #000;
+}
+.front .legendeItemName {
+  color: #000;
+}
+.front .fa-trash-alt {
+  cursor: pointer;
+}
+.front .nav-justified > li,
+.front .nav-tabs.nav-justified > li {
+  float: left;
+  margin: 5px 10px;
+  display: inline;
+}
+.front .desc-controlNav {
+  margin: 10px;
+}
+.front .desc-controlNav .desc-control {
+  cursor: pointer;
+  display: inline-block;
+  padding: 7px;
+  background-color: #f9f9f9;
+  border: 1px solid gray;
+  margin: 1px;
+  color: black;
+  font-weight: bold;
+  font-size: 11px;
+}
+.front .desc-controlNav .desc-control.active {
+  background-color: #f4d8ae;
+  border: 1px solid #f4d8ae;
+  color: white;
+}
+.front .desc-controlNav .desc-control:hover {
+  color: black;
+  background-color: #f2f2f2;
+  border: 1px solid #f4d8ae;
+}
+.fonds-de-la-semaine #fonds-jour-legend-chart {
+  padding-left: 20px;
+}
+.contact-wrapper {
+  background-color: #fff;
+}
+.contact-wrapper .roundedImg img {
+  width: 65px;
+}
+.contact-wrapper .img-desc-wrapper {
+  color: #9c9e9f;
+  font-size: 12px;
+  padding-top: 5px;
+}
+.contact-wrapper .nom_prenom-wrapper {
+  color: black;
+  font-weight: bold;
+}
+.fonds_phare-wrapper {
+  background-color: #fff;
+}
+.panel-perf {
+  width: 100%;
+}
+.panel-perf ul {
+  display: inline-block;
+  font-size: 11px;
+}
+.panel-perf .panel-body {
+  padding: 0;
+}
+.panel-perf .nav-tabs > li > a {
+  padding: 0px 0px;
+}
+.panel-perf table.table > tbody > tr > td {
+  font-size: 11px;
+}
+.selection-liste {
+  width: 100%;
+}
+.selection-liste.selection-liste-admin {
+  width: 100%;
+}
+.selection-liste .selection-title {
+  font-size: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid gray;
+  text-align: center;
+}
+.selection-liste .table.table-default.table-striped > tbody > tr.selection-cat {
+  background-color: #f4d8ae;
+  color: white;
+  font-weight: bold;
+}
+.selection-liste .table.table th,
+.selection-liste table.table > thead {
+  background-color: #000;
+  border-color: #000;
+}
+.selection-liste .indic-srri {
+  float: left;
+  font-size: 11px;
+  background: white;
+  border: 1px solid #f4d8ae;
+  color: #f4d8ae;
+  text-align: center;
+  font-weight: bold;
+  width: 10.71429%;
+}
+.selection-liste .indic-srri:not(:first-child) {
+  border-left: 0;
+}
+.selection-liste .indic-srri.srri-title {
+  min-width: 25%;
+  font-size: 11px;
+  background: #f4d8ae;
+  color: white;
+}
+.selection-liste .indic-srri-selected {
+  color: white;
+  background: #f4d8ae;
+}
+.selection-liste .navigate .nivo-controlNav a.active:after {
+  color: #f4d8ae;
+}
+
+.tabs {
+  margin: 3px 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.display-block-left {
+  display: inline-block;
+  float: left;
+}
+
+.list-rehaussed {
+  width: auto;
+}
+
+@media (min-width: 1020px) {
+  .list-rehaussed {
+    margin-top: -6px;
+  }
+}
+
+.tabs.tabs-center {
+  text-align: center;
+}
+
+.tabs:before {
+  content: " ";
+  display: table;
+}
+
+.tabs > li {
+  float: left;
+  margin-bottom: 0;
+  position: relative;
+  display: block;
+  text-align: center;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.navigate li {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.tabs.tabs-center li {
+  float: none;
+  display: inline-block;
+}
+
+.tabs > li > a {
+  font-weight: normal;
+  padding: 1px 5px;
+  color: #a8a8a8;
+  border: none;
+  margin-right: 2px;
+  line-height: 1.42857;
+  border-radius: 0 0 0 0;
+  position: relative;
+  display: block;
+}
+
+.tabs > li.active > a {
+  color: #5c5c5c;
+  border: none;
+  font-weight: bold;
+  cursor: default;
+  background-color: #fff;
+}
+
+.tabs > li:after {
+  content: " ";
+  display: block;
+  background-color: #a8a8a8;
+  height: 2px;
+  width: 90%;
+  margin: auto;
+}
+
+.tabs > li.active:after {
+  content: " ";
+  background-color: #5c5c5c;
+  display: block;
+  height: 3px;
+  width: 90%;
+  margin: auto;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+table {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+.table {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+table.dataTable {
+  clear: both;
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+  max-width: none !important;
+  border-collapse: separate !important;
+}
+
+table.dataTable {
+  margin-bottom: 0 !important;
+  max-width: 100% !important;
+}
+
+.table.table-default {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+.table.table-default > thead {
+  background-color: #06c;
+  color: #fff;
+}
+
+.table.table-default > thead {
+  background-color: #000;
+}
+
+.selection-liste .table.table th,
+.selection-liste table.table > thead {
+  background-color: #000;
+  border-color: #000;
+}
+
+table.dataTable.table-condensed > thead > tr > th {
+  padding-right: 20px;
+}
+
+.selection-liste .table.table th,
+.selection-liste table.table > thead {
+  background-color: #000;
+  border-color: #000;
+}
+
+.table > caption + thead > tr:first-child > th,
+.table > caption + thead > tr:first-child > td,
+.table > colgroup + thead > tr:first-child > th,
+.table > colgroup + thead > tr:first-child > td,
+.table > thead:first-child > tr:first-child > th,
+.table > thead:first-child > tr:first-child > td {
+  border-top: 0;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f9f9f9;
+}
+
+.table.table-default.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f2f2f2;
+}
+
+.table.table-default > tbody > tr:nth-of-type(odd),
+.table.table-default.table-striped > tbody > tr:nth-of-type(odd),
+.table > tbody > tr:nth-of-type(odd) {
+  background-color: #fafafa;
+}
+
+table.dataTable td,
+table.dataTable th {
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+.table > thead > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > th,
+.table > tbody > tr > td,
+.table > tfoot > tr > th,
+.table > tfoot > tr > td {
+  padding: 8px;
+  line-height: 1.42857;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+}
+
+.table-condensed > thead > tr > th,
+.table-condensed > thead > tr > td,
+.table-condensed > tbody > tr > th,
+.table-condensed > tbody > tr > td,
+.table-condensed > tfoot > tr > th,
+.table-condensed > tfoot > tr > td {
+  padding: 5px;
+}
+
+.indic-srri {
+  float: left;
+  font-size: 15px;
+  background: white;
+  border: 1px solid #06c;
+  color: #06c;
+  text-align: center;
+  font-weight: bold;
+  width: 14.28571%;
+}
+
+.selection-liste .indic-srri {
+  float: left;
+  font-size: 11px;
+  background: white;
+  border: 1px solid #f4d8ae;
+  color: #f4d8ae;
+  text-align: center;
+  font-weight: bold;
+  width: 10.71429%;
+}
+
+.selection-liste .indic-srri.srri-title {
+  min-width: 25%;
+  font-size: 11px;
+  background: #f4d8ae;
+  color: white;
+}
+
+table.table > thead > tr > th {
+  vertical-align: middle;
+  border-top: none;
+  font-size: 12px;
+}
+
+@media (max-width: 1019px) {
+  .table-condensed > thead > tr > th,
+  .table-condensed > thead > tr > td,
+  .table-condensed > tbody > tr > th,
+  .table-condensed > tbody > tr > td,
+  .table-condensed > tfoot > tr > th,
+  .table-condensed > tfoot > tr > td {
+    padding: 4px;
+  }
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.table.table-default.table-striped tbody > tr > td {
+  border-top: 1px solid #d9d9d9;
+}
+
+.selection-liste .indic-srri-selected {
+  color: white;
+  background: #f4d8ae;
+}

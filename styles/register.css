@@ -1,0 +1,346 @@
+.login-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    min-height: 97vh;
+    width: 98.2vw;
+    padding: 0;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+.login-image {
+    flex: 0.6;
+    height: auto;
+    background: url('/images/esam-cover.jpeg') center/cover no-repeat;
+}
+
+.login-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+
+}
+
+.register-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.login-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #0b5f9a;
+    font-weight: bold;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-left: 38px;
+}
+
+.login-input {
+    padding: 0.6rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 85%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.password-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 191%;
+    margin: 0;
+    padding: 0;
+    padding-left: 0;
+}
+
+.password-group input {
+    flex-grow: 1;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+    padding-left: 10px;
+    position: relative;
+}
+
+.password-group .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.password-group .toggle-password svg {
+    fill: #0b5f9a;
+}
+
+.country-select-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 160%;
+    margin: 0;
+    padding: 0;
+}
+
+.country-select-group select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #788aa2;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.country-select-group::after {
+
+    content: "\25BC";
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.country-select-group select:focus {
+    border-color: #66b2ff;
+    box-shadow: 0 0 4px #66b2ff;
+    outline: none;
+}
+
+.login-input:focus {
+    border-color: #66b2ff;
+    box-shadow: 0 0 4px #66b2ff;
+    outline: none;
+}
+
+.login-button {
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: white;
+    background: linear-gradient(90deg, #0b5f9a, #1b74b3);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 91%;
+}
+
+.register-button {
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: white;
+    background: linear-gradient(90deg, #0b5f9a, #1b74b3);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 93%;
+}
+
+.register-button:hover {
+    background: linear-gradient(90deg, #1b74b3, #2d89d1);
+    transform: scale(1.02);
+}
+
+.login-button:hover {
+    background: linear-gradient(90deg, #1b74b3, #2d89d1);
+    transform: scale(1.02);
+}
+
+.login-error {
+    color: red;
+    font-size: 18px;
+    margin-top: 1rem;
+}
+
+.register-message {
+    align-items: center;
+    color: #333;
+    font-size: 18px;
+    margin-top: 1rem;
+}
+
+.register-text {
+    align-items: center;
+    font-size: 17px;
+    color: #333;
+    margin-top: 1.5rem;
+}
+
+.register-link {
+    color: #0b5f9a;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.register-link:hover {
+    color: #1b74b3;
+}
+
+.label-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #788aa2;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.form-date-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.form-date {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.date-select {
+    width: 130px;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #788aa2;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-date select:focus {
+    border-color: #66b2ff;
+    box-shadow: 0 0 4px #66b2ff;
+    outline: none;
+}
+
+.area-interest-container {
+    display: flex;
+
+}
+
+.area-interes {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.area-select {
+    width: 205px;
+    padding: 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #788aa2;
+    font-size: 0.9rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.area-select:focus {
+    border-color: #66b2ff;
+    box-shadow: 0 0 4px #66b2ff;
+    outline: none;
+}
+
+@media (max-width: 768px) {
+    .login-image {
+        display: none !important;
+    }
+
+    .login-box {
+        width: 100%;
+    }
+}
+
+
+
+.country-selectt {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.country-selectt:focus {
+  border-color: #4A90E2;
+  box-shadow: 0 0 6px rgba(74, 144, 226, 0.4);
+  outline: none;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-top: none;
+  background: #fff;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.suggestions li {
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.suggestions li:hover {
+  background: #f0f0f0;
+}
+
+.hidden {
+  display: none;
+}
